@@ -1,0 +1,9 @@
+reservation_id,guest_name,guest_status,check_in,check_out,nights,season,nightly_rate,total_rate,status
+R-1001,Grace Liu,confirmed,2026-07-28,2026-08-02,5,peak_summer,410,2050,completed
+R-1002,Marcus Bell,confirmed,2026-08-02,2026-08-09,7,peak_summer,410,2870,active
+R-1003,Priya Shah,confirmed,2026-08-09,2026-08-16,7,peak_summer,410,2870,upcoming
+R-1004,Devon Ackerman,confirmed,2026-08-16,2026-08-18,2,peak_summer,410,820,upcoming
+R-1005,Renee Castillo,confirmed,2026-09-05,2026-09-08,3,shoulder_season,290,870,upcoming
+R-1006,Owen Whitfield,confirmed,2026-09-19,2026-09-22,3,shoulder_season,290,870,upcoming
+R-1007,Layla Farouk,confirmed,2026-10-10,2026-10-13,3,shoulder_season,290,870,upcoming
+R-1008,Tomas Reyes,confirmed,2026-12-20,2026-12-24,4,winter_holiday,260,1040,upcoming

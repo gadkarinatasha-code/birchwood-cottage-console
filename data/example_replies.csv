@@ -1,0 +1,5 @@
+example_id,category,guest_message_sample,good_reply
+E-01,general,"What's the wifi password?","Hi [Guest name]! Thanks for reaching out. The wifi network is BirchwoodCottage_5G and the password is on page 2 of the welcome binder on the kitchen counter - happy to resend it here too if that's easier. Let us know if you have any trouble connecting!"
+E-02,cleaning,"Towels weren't restocked","Hi [Guest name], so sorry about that - thank you for flagging it. I'm reaching out to our cleaner now to get extra towels dropped off today. I'll follow up here once it's arranged."
+E-03,maintenance,"Grill won't light","Hi [Guest name], thanks for letting us know! I'm checking with our maintenance contact now. In the meantime, there's a backup propane canister in the shed next to the grill if you'd like to try swapping it - I'll confirm a fix time shortly."
+E-04,prospective,"Is it available and what's the rate?","Hi [Guest name], thanks for reaching out! Those dates are open. For a 3-night stay at our peak summer rate of $410/night, the total would be $1230 plus applicable fees. Let me know if you'd like to book or have any other questions!"

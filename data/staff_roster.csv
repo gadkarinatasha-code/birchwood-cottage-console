@@ -1,0 +1,4 @@
+staff_id,name,role,phone,typical_response_time,notes
+S-01,Dana Whitfield,maintenance,555-0142,"4-8 hours, sometimes next-day","Handles propane, appliances, structural issues. Only maintenance contact."
+S-02,Priya Nandakumar,cleaner,555-0198,"same day if before 11am","Primary cleaner, handles turnovers and mid-stay requests."
+S-03,Sam Okafor,cleaner,555-0173,"24-48 hours notice needed","Backup cleaner, used when Priya is unavailable."

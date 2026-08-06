@@ -1,0 +1,5 @@
+issue_id,date_logged,category,description,status,related_reservation_id
+K-01,2026-05-14,maintenance,"Propane smell near water heater closet reported twice before; technician inspected once and said levels were within normal range but recommended full valve replacement. Not yet completed.",long_term_open,R-1007
+K-02,2026-06-02,maintenance,"Deck railing near stairs has a slight wobble, cosmetic/structural check needed, not urgent.",long_term_open,R-1006
+K-03,2026-06-20,maintenance,"Outdoor propane grill igniter is unreliable, matches work as a backup until replaced.",open,R-1004
+K-04,2026-07-01,cleaning,"Musty smell reported in linens during humid weeks; host now airs out linens 24h before turnover as a workaround.",resolved,

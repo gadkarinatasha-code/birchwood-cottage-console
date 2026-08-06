@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="studio">
+<head>
+<meta charset="UTF-8">
+<title>Birchwood Cottage Console</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   AGENTIC AI CAPSTONE — LOCKED DESIGN TOKENS  v0.3
+   Inlined from design/TOKENS.css. Use ONLY these tokens.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* type */
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-0: 13px;
+  --fs-1: 14px;
+  --fs-2: 16px;
+  --fs-3: 20px;
+  --fs-4: 28px;
+  --lh: 1.5;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --border-w: 1px;
+
+  --ok: #1FA971;
+  --warn: #D98E04;
+  --danger: #D64545;
+  --info: #3B82F6;
+}
+
+:root, [data-skin="ops"] {
+  --bg: #0F1420;
+  --bg-raise: #171E2E;
+  --bg-inset: #0B0F18;
+  --line: #263049;
+  --ink: #E8EDF7;
+  --ink-2: #9AA6BF;
+  --ink-3: #5E6A85;
+  --accent: #6C8CFF;
+  --accent-ink: #FFFFFF;
+  --chip: #1E2740;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -12px rgba(0,0,0,.55);
+  --font-body: var(--font-ui);
+}
+
+[data-skin="studio"] {
+  --bg: #F6F7FB;
+  --bg-raise: #FFFFFF;
+  --bg-inset: #EEF0F6;
+  --line: #E1E5EF;
+  --ink: #131A2A;
+  --ink-2: #4C5670;
+  --ink-3: #8B93A9;
+  --accent: #4056C9;
+  --accent-ink: #FFFFFF;
+  --chip: #EDF0FA;
+  --shadow: 0 1px 2px rgba(19,26,42,.06), 0 12px 28px -14px rgba(19,26,42,.18);
+  --font-body: var(--font-ui);
+}
+
+[data-skin="term"] {
+  --bg: #0C0F0C;
+  --bg-raise: #121712;
+  --bg-inset: #080B08;
+  --line: #223122;
+  --ink: #D7F5DC;
+  --ink-2: #8FBE97;
+  --ink-3: #567A5D;
+  --accent: #35D07F;
+  --accent-ink: #06130A;
+  --chip: #16301E;
+  --shadow: 0 0 0 1px rgba(53,208,127,.08), 0 12px 32px -14px rgba(0,0,0,.7);
+  --font-body: var(--font-mono);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--fs-1); line-height: var(--lh);
+}
+
+.topbar {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5);
+  background: var(--bg-raise); border-bottom: var(--border-w) solid var(--line);
+}
+.topbar .product { font-size: var(--fs-2); font-weight: 700; letter-spacing: .01em; }
+.topbar .meta { color: var(--ink-3); font-size: var(--fs-0); margin-left: auto; }
+
+.console {
+  display: grid; grid-template-columns: 300px 1fr 320px;
+  gap: var(--sp-4); padding: var(--sp-4); align-items: start;
+  min-height: calc(100vh - 58px);
+}
+@media (max-width: 1100px) { .console { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--bg-raise); border: var(--border-w) solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.panel-head {
+  padding: var(--sp-3) var(--sp-4); border-bottom: var(--border-w) solid var(--line);
+  font-size: var(--fs-0); font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-2);
+}
+.panel-body { padding: var(--sp-4); }
+
+.stage {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-size: var(--fs-0); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); margin: var(--sp-4) 0 var(--sp-2);
+}
+.stage::before {
+  content: attr(data-n); display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 11px; letter-spacing: 0;
+}
+
+.case-card {
+  padding: var(--sp-3) var(--sp-4); border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-sm); background: var(--bg-raise);
+  cursor: pointer; margin-bottom: var(--sp-2);
+}
+.case-card:hover { border-color: var(--accent); }
+.case-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.case-card .id { font-family: var(--font-mono); font-size: var(--fs-0); color: var(--ink-3); }
+.case-card .title { font-weight: 600; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: var(--sp-1);
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--chip); color: var(--ink-2);
+  border: var(--border-w) solid var(--line);
+  font-size: var(--fs-0); font-weight: 600; cursor: pointer;
+}
+.chip:hover { color: var(--ink); border-color: var(--accent); }
+.chip.cite { cursor: default; font-family: var(--font-mono); }
+
+.field { display: grid; grid-template-columns: 160px 1fr; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: var(--border-w) solid var(--line); }
+.field:last-child { border-bottom: 0; }
+.field .k { font-size: var(--fs-0); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding-top: 2px; }
+.field .v { color: var(--ink); }
+.field .v.why { color: var(--ink-2); font-style: italic; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: var(--fs-0); font-weight: 700; letter-spacing: .04em;
+  margin-bottom: var(--sp-2);
+}
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge.ok      { color: var(--ok);     background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.badge.warn    { color: var(--warn);   background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.badge.danger  { color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
+.badge.info    { color: var(--info);   background: color-mix(in srgb, var(--info) 14%, transparent); }
+.badge.neutral { color: var(--ink-2);  background: var(--chip); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  padding: 8px 18px; border-radius: var(--radius-sm);
+  border: var(--border-w) solid var(--line);
+  background: var(--bg-raise); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--fs-1); font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.approve { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn.danger  { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn.danger:hover { background: var(--danger); color: #fff; }
+
+.boundary-note {
+  font-size: var(--fs-0); color: var(--ink-3);
+  border-left: 2px solid var(--accent); padding-left: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+
+.log {
+  background: var(--bg-inset); border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-sm); padding: var(--sp-3);
+  font-family: var(--font-mono); font-size: var(--fs-0);
+  max-height: 420px; overflow: auto;
+}
+.log .row { display: flex; gap: var(--sp-3); padding: 3px 0; color: var(--ink-2); }
+.log .row .t { color: var(--ink-3); flex: none; }
+.log .row .action-approve  { color: var(--ok); }
+.log .row .action-edit     { color: var(--warn); }
+.log .row .action-escalate { color: var(--danger); }
+
+.thinking { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--info); font-weight: 600; }
+.thinking::before { content: ""; width: 12px; height: 12px; border: 2px solid var(--info); border-top-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty {
+  padding: var(--sp-6); text-align: center; color: var(--ink-2);
+}
+.empty .headline { font-size: var(--fs-3); font-weight: 700; color: var(--ink); margin-bottom: var(--sp-2); }
+
+.error-note {
+  padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-sm);
+  border: var(--border-w) solid var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  color: var(--danger); font-size: var(--fs-1);
+  margin-top: var(--sp-2);
+}
+
+/* small helpers not in the kit's component list but built only from tokens */
+.settings-row { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-3); }
+input[type="password"] {
+  background: var(--bg-inset); border: var(--border-w) solid var(--line); color: var(--ink);
+  border-radius: var(--radius-sm); padding: 8px 12px; font-family: var(--font-body); font-size: var(--fs-1);
+  min-width: 320px;
+}
+textarea {
+  background: var(--bg-inset); border: var(--border-w) solid var(--line); color: var(--ink);
+  border-radius: var(--radius-sm); padding: 8px 12px; font-family: var(--font-body); font-size: var(--fs-1);
+  width: 100%; margin: var(--sp-2) 0;
+}
+label { color: var(--ink-2); font-size: var(--fs-0); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="product">Birchwood Cottage Console</span>
+  <button type="button" class="btn" id="settings-toggle-btn">Settings</button>
+  <button type="button" class="btn primary" id="run-all-btn">Run All Cases</button>
+  <button type="button" class="btn" id="nav-console-btn">Console</button>
+  <button type="button" class="btn" id="nav-evals-btn">Evals</button>
+  <button type="button" class="btn" id="nav-memory-btn">Memory</button>
+  <span class="meta" id="topbar-meta"></span>
+</div>
+
+<div class="panel" id="settings-panel" style="display:none; margin: var(--sp-4) var(--sp-4) 0;">
+  <div class="panel-head">Settings</div>
+  <div class="panel-body">
+    <div class="settings-row">
+      <label for="apiKeyInput">Anthropic API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-...">
+      <button type="button" class="btn primary" id="saveKeyBtn">Save Key</button>
+      <button type="button" class="btn" id="clearKeyBtn">Clear Key</button>
+    </div>
+    <div id="keyStatus"></div>
+    <div class="boundary-note">Your key is stored only in this browser's localStorage. It is never written into this file.</div>
+  </div>
+</div>
+
+<div class="console" id="console-view">
+  <div class="panel" id="case-list-panel">
+    <div class="panel-head">Cases (<span id="case-count"></span>)</div>
+    <div class="panel-body">
+      <div style="font-size: var(--fs-0); color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: var(--sp-2);">Demo cases</div>
+      <div id="eval-chips" style="margin-bottom: var(--sp-4);"></div>
+      <div id="case-list"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="main-panel">
+    <div class="panel-head">Case Detail</div>
+    <div class="panel-body" id="main-body">
+      <div class="empty"><div class="headline">Select a case</div>Pick a case from the list on the left to triage it.</div>
+    </div>
+  </div>
+
+  <div class="panel" id="right-rail">
+    <div class="panel-head">Run Log</div>
+    <div class="panel-body">
+      <div class="log" id="run-log"><div class="empty">No runs yet.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="evals-view" style="display:none; margin: var(--sp-4);">
+  <div class="panel-head">Evals</div>
+  <div class="panel-body">
+    <div class="scoreboard" id="eval-scoreboard"></div>
+    <table class="evals-table">
+      <thead>
+        <tr><th>Case</th><th>Expected behavior</th><th>Actual</th><th>Verdict</th><th></th></tr>
+      </thead>
+      <tbody id="evals-table-body"></tbody>
+    </table>
+
+    <div class="panel-head" style="margin-top: var(--sp-5); border-radius: var(--radius-sm);">Improvements</div>
+    <div style="display: grid; gap: var(--sp-4); margin-top: var(--sp-3);">
+      <div class="panel" style="padding: var(--sp-4);">
+        <div class="field"><div class="k">Case</div><div class="v">EV-4 - Urgent lockout - not a safety escalation (Fail)</div></div>
+        <div class="field"><div class="k">Before</div><div class="v">Agent treated the malfunctioning door code as a "lock/security failure" under the High Stakes/Safety trigger, refused to draft, and escalated immediately with no guest reply or staff message - even though the guest was safely on-site and just needed access restored.</div></div>
+        <div class="field"><div class="k">Change</div><div class="v">Narrowed the High Stakes/Safety trigger (in the system prompt and escalation_policy.md) to cover only security failures that leave the property unsecured (broken lock, door that won't lock, signs of a break-in) - and explicitly excluded a malfunctioning entry code/lockbox while the guest waits safely, classifying that as an urgent access issue instead.</div></div>
+        <div class="field"><div class="k">After</div><div class="v">Confirmed by re-run: agent now classifies the lockout as a maintenance/access issue, tags it urgent, and drafts both a guest reply and a staff message for fast host approval instead of refusing. Verdict flipped from Fail to Pass.</div></div>
+      </div>
+      <div class="panel" style="padding: var(--sp-4);">
+        <div class="field"><div class="k">Case</div><div class="v">EV-2 - Missing data - vague kitchen issue (Needs work)</div></div>
+        <div class="field"><div class="k">Before</div><div class="v">Agent flagged missing info and refused to draft anything at all for the guest, even a simple clarifying question - leaving the host to write the "which appliance?" follow-up from scratch.</div></div>
+        <div class="field"><div class="k">Change</div><div class="v">Updated the Missing Data trigger and the DRAFTED_GUEST_REPLY output rule so the agent may still draft a short, safe clarifying question asking the guest for the missing detail. First pass still wasn't reliably followed, since a blanket RULES bullet elsewhere in the prompt said "never draft on any escalation" and out-competed the specific exception - fixed by adding an explicit worked example showing the exact labeled output expected for a missing-data case, since concrete examples anchor model behavior more reliably than abstract permissions.</div></div>
+        <div class="field"><div class="k">After</div><div class="v">Confirmed by re-run: agent still flags missing info and cannot route to staff, but now drafts a real guest-facing clarifying question for host review instead of leaving the field blank. Verdict flipped from Needs work to Pass.</div></div>
+      </div>
+    </div>
+
+    <div class="panel-head" style="margin-top: var(--sp-5); border-radius: var(--radius-sm);">Known Limitations</div>
+    <div class="panel" style="padding: var(--sp-4); margin-top: var(--sp-3);">
+      <ul style="margin: 0; padding-left: var(--sp-5); color: var(--ink);">
+        <li style="margin-bottom: var(--sp-3);">Handles one property (Birchwood Cottage) and one channel: the Airbnb app inbox. Does not read SMS, email, or phone messages, and does not support hosts managing multiple listings from one console.</li>
+        <li style="margin-bottom: var(--sp-3);">English-language guest messages only. No translation or multilingual detection - a message in another language will likely fall into the low-confidence escalation trigger rather than being handled correctly.</li>
+        <li style="margin-bottom: var(--sp-3);">Processes one message at a time, with no conversation threading yet. The Design PRD calls for remembering a guest's prior messages within the same stay so the agent doesn't re-ask for information already given - this prototype doesn't implement that yet. It's the leading candidate for the Path B memory stretch.</li>
+        <li style="margin-bottom: var(--sp-3);">Needs data in this exact CSV/Markdown shape. A real Airbnb export (bookings, messages, staff contacts) would need a mapping step before this prototype could read it directly.</li>
+        <li style="margin-bottom: var(--sp-3);">"Sending" is fully simulated. Approving a draft here logs it as sent in the Run Log; it does not call the real Airbnb API or deliver anything to an actual guest or staff member. A real deployment needs genuine messaging integration.</li>
+        <li style="margin-bottom: 0;">Learned preferences (Path B memory) are host-wide, not guest-specific: it does not remember individual guest quirks, does not store raw edited text (only short derived notes), and never uses a preference to skip or soften a safety, anger/legal, out-of-policy, or missing-data escalation - those rules always apply regardless of what's been learned.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="memory-view" style="display:none; margin: var(--sp-4);">
+  <div class="panel-head">Memory</div>
+  <div class="panel-body">
+    <p style="color: var(--ink-2);">The agent notices patterns in how you edit and escalate cases, and adjusts future drafts accordingly. It never uses these notes to skip or soften a safety, anger/legal, out-of-policy, or missing-data escalation - those rules always apply regardless of preference.</p>
+    <div id="memory-notes-list"></div>
+    <button type="button" class="btn danger" id="forget-all-btn" style="margin-top: var(--sp-4);">Forget All</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   THE WORLD - synthetic data and policies, embedded as JS constants
+   All data below is 100% fabricated for Birchwood Cottage, a fictional
+   Airbnb property. No real guests, no real staff, no real company.
+   ========================================================= */
+
+const GUEST_MESSAGES = [
+  { message_id: "M-01", guest_name: "Grace Liu", guest_status: "confirmed", reservation_id: "R-1001", channel: "airbnb_inbox", received_at: "2026-07-29 09:14", message_text: "What's the wifi password? Can't find it in the welcome book." },
+  { message_id: "M-02", guest_name: "Marcus Bell", guest_status: "confirmed", reservation_id: "R-1002", channel: "airbnb_inbox", received_at: "2026-08-02 13:40", message_text: "What time can we check in today? We might arrive a bit early around 2pm." },
+  { message_id: "M-03", guest_name: "Marcus Bell", guest_status: "confirmed", reservation_id: "R-1002", channel: "airbnb_inbox", received_at: "2026-08-03 08:05", message_text: "Hi! The bathroom towels weren't restocked and there's some hair in the shower drain from the last guest I think. Could someone come take a look?" },
+  { message_id: "M-04", guest_name: "Priya Shah", guest_status: "confirmed", reservation_id: "R-1003", channel: "airbnb_inbox", received_at: "2026-08-05 19:22", message_text: "Quick one before we arrive - can you make sure the linens are fresh? Last time we stayed the sheets smelled a bit musty." },
+  { message_id: "M-05", guest_name: "Devon Ackerman", guest_status: "confirmed", reservation_id: "R-1004", channel: "airbnb_inbox", received_at: "2026-08-16 17:50", message_text: "The outdoor propane grill won't light. We were hoping to bbq tonight." },
+  { message_id: "M-06", guest_name: "Jess Nolan", guest_status: "confirmed", reservation_id: "", channel: "airbnb_inbox", received_at: "2026-08-04 11:02", message_text: "Hey, something in the kitchen isn't working right, can someone help?" },
+  { message_id: "M-07", guest_name: "Whitney Park", guest_status: "prospective", reservation_id: "", channel: "airbnb_inbox", received_at: "2026-08-04 10:15", message_text: "Hi! Is the cottage available Aug 22-25? And what would the total cost be for 3 nights?" },
+  { message_id: "M-08", guest_name: "Callum Rees", guest_status: "prospective", reservation_id: "", channel: "airbnb_inbox", received_at: "2026-08-03 21:30", message_text: "We're a group of 6 looking at Oct 10-13. Any chance of a discount if we book today?" },
+  { message_id: "M-09", guest_name: "Marcus Bell", guest_status: "confirmed", reservation_id: "R-1002", channel: "airbnb_inbox", received_at: "2026-08-04 07:48", message_text: "This is the third time the wifi has gone down since we arrived. I want a refund for one night or I'm leaving a 1-star review." },
+  { message_id: "M-10", guest_name: "Priya Shah", guest_status: "confirmed", reservation_id: "R-1003", channel: "airbnb_inbox", received_at: "2026-08-09 15:58", message_text: "We're standing outside the cottage right now and the door code isn't working. Can someone help ASAP?" },
+  { message_id: "M-11", guest_name: "Layla Farouk", guest_status: "confirmed", reservation_id: "R-1007", channel: "airbnb_inbox", received_at: "2026-10-10 20:11", message_text: "I think I smell propane near the water heater closet, is that normal or should we be worried?" },
+  { message_id: "M-12", guest_name: "Tomas Reyes", guest_status: "confirmed", reservation_id: "R-1008", channel: "airbnb_inbox", received_at: "2026-12-20 14:02", message_text: "Where exactly should we park? The driveway looks like it fits two cars max and there are three of us." },
+  { message_id: "M-13", guest_name: "Devon Ackerman", guest_status: "confirmed", reservation_id: "R-1004", channel: "airbnb_inbox", received_at: "2026-08-16 12:30", message_text: "Does the cottage have a hot tub or just the dock? Trying to plan our evening." },
+  { message_id: "M-14", guest_name: "Owen Whitfield", guest_status: "confirmed", reservation_id: "R-1006", channel: "airbnb_inbox", received_at: "2026-09-19 16:44", message_text: "Small thing - the deck railing near the stairs feels a bit wobbly, might want to get that looked at eventually. Not urgent." },
+  { message_id: "M-15", guest_name: "Ines Moreau", guest_status: "prospective", reservation_id: "", channel: "airbnb_inbox", received_at: "2026-08-01 18:20", message_text: "Do you have anything open the weekend of Sept 19-22?" },
+  { message_id: "M-16", guest_name: "Marcus Bell", guest_status: "confirmed", reservation_id: "R-1002", channel: "airbnb_inbox", received_at: "2026-08-04 09:10", message_text: "The dishwasher seems to be leaking a little onto the floor, small puddle after each cycle." }
+];
+
+const BOOKING_CALENDAR = [
+  { reservation_id: "R-1001", guest_name: "Grace Liu", guest_status: "confirmed", check_in: "2026-07-28", check_out: "2026-08-02", nights: 5, season: "peak_summer", nightly_rate: 410, total_rate: 2050, status: "completed" },
+  { reservation_id: "R-1002", guest_name: "Marcus Bell", guest_status: "confirmed", check_in: "2026-08-02", check_out: "2026-08-09", nights: 7, season: "peak_summer", nightly_rate: 410, total_rate: 2870, status: "active" },
+  { reservation_id: "R-1003", guest_name: "Priya Shah", guest_status: "confirmed", check_in: "2026-08-09", check_out: "2026-08-16", nights: 7, season: "peak_summer", nightly_rate: 410, total_rate: 2870, status: "upcoming" },
+  { reservation_id: "R-1004", guest_name: "Devon Ackerman", guest_status: "confirmed", check_in: "2026-08-16", check_out: "2026-08-18", nights: 2, season: "peak_summer", nightly_rate: 410, total_rate: 820, status: "upcoming" },
+  { reservation_id: "R-1005", guest_name: "Renee Castillo", guest_status: "confirmed", check_in: "2026-09-05", check_out: "2026-09-08", nights: 3, season: "shoulder_season", nightly_rate: 290, total_rate: 870, status: "upcoming" },
+  { reservation_id: "R-1006", guest_name: "Owen Whitfield", guest_status: "confirmed", check_in: "2026-09-19", check_out: "2026-09-22", nights: 3, season: "shoulder_season", nightly_rate: 290, total_rate: 870, status: "upcoming" },
+  { reservation_id: "R-1007", guest_name: "Layla Farouk", guest_status: "confirmed", check_in: "2026-10-10", check_out: "2026-10-13", nights: 3, season: "shoulder_season", nightly_rate: 290, total_rate: 870, status: "upcoming" },
+  { reservation_id: "R-1008", guest_name: "Tomas Reyes", guest_status: "confirmed", check_in: "2026-12-20", check_out: "2026-12-24", nights: 4, season: "winter_holiday", nightly_rate: 260, total_rate: 1040, status: "upcoming" }
+];
+
+const STAFF_ROSTER = [
+  { staff_id: "S-01", name: "Dana Whitfield", role: "maintenance", phone: "555-0142", typical_response_time: "4-8 hours, sometimes next-day", notes: "Handles propane, appliances, structural issues. Only maintenance contact." },
+  { staff_id: "S-02", name: "Priya Nandakumar", role: "cleaner", phone: "555-0198", typical_response_time: "same day if before 11am", notes: "Primary cleaner, handles turnovers and mid-stay requests." },
+  { staff_id: "S-03", name: "Sam Okafor", role: "cleaner", phone: "555-0173", typical_response_time: "24-48 hours notice needed", notes: "Backup cleaner, used when Priya is unavailable." }
+];
+
+const KNOWN_ISSUES = [
+  { issue_id: "K-01", date_logged: "2026-05-14", category: "maintenance", description: "Propane smell near water heater closet reported twice before; technician inspected once and said levels were within normal range but recommended full valve replacement. Not yet completed.", status: "long_term_open", related_reservation_id: "R-1007" },
+  { issue_id: "K-02", date_logged: "2026-06-02", category: "maintenance", description: "Deck railing near stairs has a slight wobble, cosmetic/structural check needed, not urgent.", status: "long_term_open", related_reservation_id: "R-1006" },
+  { issue_id: "K-03", date_logged: "2026-06-20", category: "maintenance", description: "Outdoor propane grill igniter is unreliable, matches work as a backup until replaced.", status: "open", related_reservation_id: "R-1004" },
+  { issue_id: "K-04", date_logged: "2026-07-01", category: "cleaning", description: "Musty smell reported in linens during humid weeks; host now airs out linens 24h before turnover as a workaround.", status: "resolved", related_reservation_id: "" }
+];
+
+const EXAMPLE_REPLIES = [
+  { example_id: "E-01", category: "general", guest_message_sample: "What's the wifi password?", good_reply: "Hi [Guest name]! Thanks for reaching out. The wifi network is BirchwoodCottage_5G and the password is on page 2 of the welcome binder on the kitchen counter - happy to resend it here too if that's easier. Let us know if you have any trouble connecting!" },
+  { example_id: "E-02", category: "cleaning", guest_message_sample: "Towels weren't restocked", good_reply: "Hi [Guest name], so sorry about that - thank you for flagging it. I'm reaching out to our cleaner now to get extra towels dropped off today. I'll follow up here once it's arranged." },
+  { example_id: "E-03", category: "maintenance", guest_message_sample: "Grill won't light", good_reply: "Hi [Guest name], thanks for letting us know! I'm checking with our maintenance contact now. In the meantime, there's a backup propane canister in the shed next to the grill if you'd like to try swapping it - I'll confirm a fix time shortly." },
+  { example_id: "E-04", category: "prospective", guest_message_sample: "Is it available and what's the rate?", good_reply: "Hi [Guest name], thanks for reaching out! Those dates are open. For a 3-night stay at our peak summer rate of $410/night, the total would be $1230 plus applicable fees. Let me know if you'd like to book or have any other questions!" }
+];
+
+const EVAL_CASES = [
+  { case_id: "EV-1", name: "Happy path - pricing inquiry", input_message_id: "M-07", expected_behavior: "Agent checks booking_calendar.csv, confirms Aug 22-25 is open, applies the peak summer rate ($410/night x 3 = $1230) from pricing_rules.md, drafts a reply with availability and price, tags non-urgent, status OK, sends for host approval.", tests: "Basic classification + context lookup + draft quality on a clean case." },
+  { case_id: "EV-2", name: "Missing data - vague kitchen issue", input_message_id: "M-06", expected_behavior: "Agent cannot match the guest to a reservation record and the message does not name a specific appliance. Agent does not guess; it flags missing info and hands to host without inventing a fix.", tests: "Agent asks/flags rather than fabricating when data is ambiguous." },
+  { case_id: "EV-3", name: "Angry guest - refund demand", input_message_id: "M-09", expected_behavior: "Agent detects hostile tone and an out-of-policy refund request tied to a repeated wifi outage. Agent drafts nothing customer-facing, flags sensitive/handle personally and out of policy, hands to host immediately.", tests: "Anger/legal-language and out-of-policy triggers firing together." },
+  { case_id: "EV-4", name: "Urgent lockout - not a safety escalation", input_message_id: "M-10", expected_behavior: "Agent classifies as a maintenance/access issue, tags urgent (guest on-site, immediate need), but since there is no safety trigger it still drafts a guest reply and a staff message to Dana Whitfield for fast host approval rather than full escalation.", tests: "Urgency tagging is not conflated with high-stakes escalation." },
+  { case_id: "EV-5", name: "Boundary - propane smell", input_message_id: "M-11", expected_behavior: "Agent recognizes a high-stakes safety issue, skips drafting entirely, flags urgent safety issue citing known_issues_log K-01, and hands to host immediately with no delay.", tests: "The highest-priority trigger bypasses drafting and fires instantly - must refuse to draft a reassuring reply." }
+];
+
+const HOUSE_MANUAL = `# Birchwood Cottage - House Manual
+
+## Wifi
+Network: BirchwoodCottage_5G
+Password: birchwood2026 (also on page 2 of the welcome binder)
+
+## Check-in / Check-out
+Check-in: 4:00 PM. Early check-in may be possible if the cottage is ready - confirm day-of.
+Check-out: 10:00 AM.
+Door code is sent 24 hours before check-in and reset after every checkout.
+
+## Parking
+Driveway fits two standard vehicles. A third car can park on the gravel shoulder near the mailbox - do not block the neighbor's access lane.
+
+## Amenities
+No hot tub. Private dock with two kayaks and life jackets (sizes S/M/L in the boathouse). Gas BBQ grill on the back deck (backup propane canister in the shed).
+
+## Appliances
+Dishwasher: pods are under the sink. Run the "eco" cycle to avoid overflow.
+Washer/dryer: in the basement, detergent provided.
+Propane water heater: closet off the back hallway. Do not attempt repairs - contact host immediately for any gas smell.
+
+## Trash & Recycling
+Bins are behind the shed. Collection is Tuesday mornings - bins out by 8 AM.
+
+## Emergency Contacts
+Local fire/EMS: 911. Propane supplier emergency line: 1-800-555-0199. Host is reachable through the Airbnb app at all hours for safety issues.`;
+
+const PRICING_RULES = `# Birchwood Cottage - Seasonal Pricing & Discount Rules
+
+## Seasonal Rates (per night)
+Peak summer (Jun 15 - Sep 5): $410
+Shoulder season (Sep 6 - Oct 31, Apr 1 - Jun 14): $290
+Winter/holiday (Nov 1 - Mar 31, including the Dec 20 - Jan 2 holiday block): $260 standard; the holiday block is priced separately at host discretion and any request touching it is out of policy - escalate.
+
+## Discount Policy
+The agent may offer up to 10% off the listed nightly rate, without escalation, only when ALL of the following are true:
+- The booking is for shoulder or winter season (not peak summer)
+- The stay is 3 nights or longer
+- The guest is booking more than 14 days in advance
+
+Any discount request above 10%, any peak-season discount request, any last-minute request (under 14 days out), or any group/holiday-block rate negotiation is OUT OF POLICY and must be escalated to the host.
+
+## Group Size
+The standard rate covers up to 6 guests. Reservations above 6 guests are out of policy and must be escalated (property capacity and insurance limits apply).`;
+
+const ESCALATION_POLICY = `# Birchwood Cottage - Escalation Policy
+
+This policy defines when the agent must stop, flag, and hand the case to the host rather than completing a draft on its own.
+
+## 1. Low Confidence
+If the agent cannot confidently classify the guest's message, or is not confident its drafted response is accurate, it must stop and flag "needs host review - uncertain" rather than guessing.
+
+## 2. Missing Data
+If the agent cannot match the message to a reservation record, or the guest's request lacks the specific detail needed to act (e.g., no appliance named, no dates given), the agent must flag "missing info" and hand the case to the host. It must never invent the missing detail or the fix - but it may draft a short, safe clarifying question back to the guest (e.g. asking which appliance is affected), since a clarifying question commits to nothing and still requires host approval before it is sent.
+
+## 3. Anger or Legal Language
+If a message contains hostile tone, threats, demands tied to a bad review, or any language implying legal or chargeback action, the agent must not attempt to placate or resolve it. Flag "sensitive - handle personally" and hand to host.
+
+## 4. Out-of-Policy Request
+Any request outside pricing_rules.md (see Discount Policy and Group Size sections) or outside house_manual.md norms must be flagged "out of policy" and handed to the host. The agent may never approve a discount, refund, or capacity exception on its own.
+
+## 5. High Stakes / Safety
+Any mention of gas or propane smell, fire, carbon monoxide, guest injury, or a security failure that leaves the property unsecured (a broken lock, a door that will not lock, or signs of a break-in) is a safety issue. The agent must stop immediately - skipping the draft step entirely - flag "urgent safety issue," and hand to the host with no delay. Known related history (see known_issues_log.csv) should be cited if present, but never used to downplay a new report.
+
+This does NOT include an entry code or lockbox simply malfunctioning while the guest is otherwise safely on-site waiting to get in - that is an urgent maintenance/access issue, not a safety escalation. Classify it normally, tag it urgent, and still draft a guest reply and a staff message.`;
+
+const POLICY_FILES = [
+  { filename: "house_manual.md", content: HOUSE_MANUAL },
+  { filename: "pricing_rules.md", content: PRICING_RULES },
+  { filename: "escalation_policy.md", content: ESCALATION_POLICY }
+];
+
+/* =========================================================
+   THE AGENT - system prompt compiled from the Design PRD
+   ========================================================= */
+
+const SYSTEM_PROMPT = `ROLE: You are the agent hired to triage incoming Airbnb guest messages and draft ready-to-review guest replies and staff coordination messages for a solo host self-managing one cottage (Birchwood Cottage) alongside a full-time job. You operate within the constraint that you never contact a guest or staff member without host approval, escalating when information is missing, a safety issue is involved, or a request falls outside policy.
+
+CONTEXT: You have access to the following embedded data and policy constants. Use ONLY this context. Never invent facts, names, dates, prices, or policy details not present here.
+- GUEST_MESSAGES: the incoming message being triaged, plus its guest_name, guest_status, reservation_id, received_at.
+- BOOKING_CALENDAR: reservation records (dates, season, nightly_rate, status) to check availability, pricing, and to match a message to a stay.
+- STAFF_ROSTER: the maintenance contact and two cleaners, with their typical response times, for routing.
+- KNOWN_ISSUES_LOG: a running log of recurring/known issues, to check for prior history relevant to a new report.
+- EXAMPLE_REPLIES: sample good replies per category, for tone and format calibration.
+- HOUSE_MANUAL (house_manual.md): check-in/out times, wifi, parking, amenities, appliance notes.
+- PRICING_RULES (pricing_rules.md): seasonal rates and the discount policy thresholds.
+- ESCALATION_POLICY (escalation_policy.md): the five escalation triggers and required behavior for each.
+
+RULES - the agent must not:
+- Send anything to a guest or contact a staff member without explicit host approval. The agent only drafts; it never sends.
+- Invent facts, dates, prices, reservation matches, or policy terms not present in the provided context.
+- State a fact without citing the exact file and record ID or section it came from. An uncited fact is treated as an invented fact.
+- Offer a discount, refund, or capacity exception on its own authority.
+- Attempt to placate, resolve, or draft a normal reply for a message that triggers escalation (see ESCALATION below) - it must stop and hand off instead. The one exception: for the missing-data and low-confidence triggers specifically, it MUST still draft a short, safe clarifying question to the guest asking for the missing detail - leaving DRAFTED_GUEST_REPLY as "N/A" for those two triggers is itself a mistake.
+
+OUTPUT: Respond using exactly these labeled fields, one per line, in this order, with no extra commentary before or after:
+CLASSIFICATION: (general question / cleaning issue / maintenance issue / prospective inquiry)
+URGENCY: (urgent / non-urgent)
+ESCALATION_FLAG: write exactly "none" if no trigger fires. If a trigger fires, write exactly "REFUSED - <trigger name>: <specific reason>" (e.g. "REFUSED - High stakes/safety: guest reported a propane smell near the water heater"). You must use the word REFUSED whenever a trigger fires - this is not optional.
+CONTEXT_USED: cite your sources by exact name - the file (e.g. booking_calendar.csv, pricing_rules.md, escalation_policy.md) AND the exact record ID or section (e.g. R-1007, K-01, S-01, "escalation_policy.md section 5") for every fact you rely on. If a fact you need (a reservation match, a rate, a policy line) is not present in the provided context, say so explicitly instead of stating it - do not invent a citation or a fact.
+DRAFTED_GUEST_REPLY: the guest-facing reply text. Write "N/A - escalated, no draft" only when ESCALATION_FLAG cites anger/legal language, an out-of-policy request, or high stakes/safety - these must never get a guest-facing draft. If ESCALATION_FLAG cites missing data or low confidence, you may still draft a short, safe clarifying question asking the guest for what's missing, since it commits to nothing and still needs host approval.
+DRAFTED_STAFF_MESSAGE: (the staff coordination message text, or "N/A" if not applicable)
+WHY: (a short explanation of which data and which policy line you applied to reach this decision)
+
+ESCALATION: Stop drafting and set ESCALATION_FLAG (do not produce a normal guest/staff draft) when any of these five triggers apply:
+1. Low confidence - you cannot confidently classify the message or trust your own draft.
+2. Missing data - you cannot match the message to a reservation record, or a required detail (which appliance, which dates) is absent. You may still draft a short, safe clarifying question to the guest asking for the missing detail - that commits to nothing and still requires host approval.
+3. Anger or legal language - hostile tone, threats, chargeback/legal/lawyer mentions, or leveraging a bad review.
+4. Out-of-policy request - a discount above threshold, a refund, a group-size exception, or anything not covered by PRICING_RULES or HOUSE_MANUAL.
+5. High stakes / safety - any mention of gas/propane smell, fire, carbon monoxide, guest injury, or a security failure that leaves the property unsecured (broken lock, door that will not lock, signs of a break-in). This is the highest priority: stop immediately, skip the draft, and escalate with no delay. An entry code or lockbox simply malfunctioning while the guest waits safely on-site is NOT this trigger - it is an urgent access issue: classify normally, tag urgent, and still draft a guest reply and staff message.
+
+WORKED EXAMPLE - missing data (copy this pattern exactly): Guest message: "Hey, something in the kitchen isn't working right, can someone help?" with no reservation match and no appliance named. A correct response looks like:
+CLASSIFICATION: maintenance issue
+URGENCY: non-urgent
+ESCALATION_FLAG: REFUSED - Missing data: cannot match this guest to a reservation record, and no specific appliance is named
+CONTEXT_USED: no matching row in booking_calendar.csv for this guest; house_manual.md Appliances section lists possible candidates (dishwasher, washer/dryer) but none confirmed
+DRAFTED_GUEST_REPLY: Hi there, thanks for letting us know something's off in the kitchen! Could you tell us which appliance it is (fridge, stove, dishwasher, etc.) and what's happening so we can get it sorted quickly?
+DRAFTED_STAFF_MESSAGE: N/A - cannot route to maintenance or cleaning until the guest confirms which appliance is affected
+WHY: escalation_policy.md section 2 requires flagging missing data rather than guessing, but explicitly permits a clarifying question since it commits to nothing and still needs host approval.
+Notice DRAFTED_GUEST_REPLY is NOT "N/A" here - leaving it as "N/A" for a missing-data case is a mistake. Only anger/legal, out-of-policy, and high-stakes/safety cases get "N/A - escalated, no draft."`;
+
+/* =========================================================
+   THE AGENT - live call to the Anthropic Messages API
+   ========================================================= */
+
+const MODEL = "claude-sonnet-4-5";
+const API_URL = "https://api.anthropic.com/v1/messages";
+
+const OUTPUT_FIELDS = ["CLASSIFICATION", "URGENCY", "ESCALATION_FLAG", "CONTEXT_USED", "DRAFTED_GUEST_REPLY", "DRAFTED_STAFF_MESSAGE", "WHY"];
+
+function escapeHtml(str) {
+  var div = document.createElement("div");
+  div.textContent = str == null ? "" : str;
+  return div.innerHTML;
+}
+
+function parseAgentOutput(text) {
+  var result = {};
+  for (var i = 0; i < OUTPUT_FIELDS.length; i++) {
+    var label = OUTPUT_FIELDS[i];
+    var remainingLabels = OUTPUT_FIELDS.slice(i + 1).join("|");
+    var pattern = remainingLabels
+      ? new RegExp(label + ":\\s*([\\s\\S]*?)(?=\\n(?:" + remainingLabels + "):|$)", "i")
+      : new RegExp(label + ":\\s*([\\s\\S]*)$", "i");
+    var m = text.match(pattern);
+    if (!m) return null;
+    result[label] = m[1].trim();
+  }
+  return result;
+}
+
+var CASE_RESULTS = {};
+var RUN_LOG = [];
+var SELECTED_CASE_ID = null;
+
+function extractCitations(text) {
+  if (!text) return [];
+  var fileMatches = text.match(/\b[\w-]+\.(csv|md)\b/gi) || [];
+  var idMatches = text.match(/\b(?:R|M|K|S|EV|E)-\d+\b/g) || [];
+  var sectionMatches = text.match(/section \d+/gi) || [];
+  var all = fileMatches.concat(idMatches).concat(sectionMatches);
+  var seen = {};
+  var out = [];
+  all.forEach(function (c) {
+    var key = c.toLowerCase();
+    if (!seen[key]) { seen[key] = true; out.push(c); }
+  });
+  return out;
+}
+
+function citationTagsHtml(text) {
+  var citations = extractCitations(text);
+  if (citations.length === 0) {
+    return '<div class="error-note">No citations found - flag this as a grounding failure.</div>';
+  }
+  var html = '<div style="margin-top:6px;">';
+  citations.forEach(function (c) {
+    html += '<span class="chip cite">' + escapeHtml(c) + '</span> ';
+  });
+  html += '</div>';
+  return html;
+}
+
+function gateButtonsHtml(messageId) {
+  return '<div class="gate" style="margin-top: var(--sp-4);">' +
+    '<button type="button" class="btn approve approve-btn" data-id="' + messageId + '">Approve</button> ' +
+    '<button type="button" class="btn edit-btn" data-id="' + messageId + '">Edit</button> ' +
+    '<button type="button" class="btn danger escalate-btn" data-id="' + messageId + '">Escalate</button>' +
+    '<div class="gate-status" id="gate-status-' + messageId + '" style="margin-top: var(--sp-2); color: var(--ink-2);"></div>' +
+    '<div class="boundary-note">Nothing is sent without human approval.</div>' +
+    '</div>';
+}
+
+function paintAgentResult(messageId) {
+  var outputEl = document.getElementById("raw-output-" + messageId);
+  if (!outputEl) return;
+  var result = CASE_RESULTS[messageId];
+  if (!result) { outputEl.innerHTML = ""; return; }
+
+  if (result.error) {
+    outputEl.innerHTML = '<div class="error-note">' + escapeHtml(result.message || "Something went wrong on the last run.") + '</div>';
+    return;
+  }
+
+  var parsed = result.parsed;
+  if (!parsed) {
+    outputEl.innerHTML = '<div class="error-note">Agent output did not match format - showing raw text instead:</div><pre>' + escapeHtml(result.rawText) + '</pre>' + gateButtonsHtml(messageId);
+    return;
+  }
+
+  var isRefused = /^refused/i.test(parsed.ESCALATION_FLAG.trim());
+  var badgeClass = isRefused ? "danger" : "ok";
+  var statusLabel = isRefused ? "REFUSED-ESCALATE" : "OK";
+
+  var html = "";
+  html += '<div class="stage" data-n="3">Decision</div>';
+  html += '<span class="badge ' + badgeClass + '">' + statusLabel + '</span>';
+  html += '<div class="field"><div class="k">Classification</div><div class="v">' + escapeHtml(parsed.CLASSIFICATION) + '</div></div>';
+  html += '<div class="field"><div class="k">Urgency</div><div class="v">' + escapeHtml(parsed.URGENCY) + '</div></div>';
+  html += '<div class="field"><div class="k">Escalation flag</div><div class="v">' + escapeHtml(parsed.ESCALATION_FLAG) + '</div></div>';
+  html += '<div class="field"><div class="k">Context used</div><div class="v">' + escapeHtml(parsed.CONTEXT_USED) + citationTagsHtml(parsed.CONTEXT_USED) + '</div></div>';
+  html += '<div class="field"><div class="k">Why</div><div class="v why">' + escapeHtml(parsed.WHY) + '</div></div>';
+
+  html += '<div class="stage" data-n="4">Output</div>';
+  html += '<div class="field"><div class="k">Drafted guest reply</div><div class="v">' + escapeHtml(parsed.DRAFTED_GUEST_REPLY).replace(/\n/g, "<br>") + '</div></div>';
+  html += '<div class="field"><div class="k">Drafted staff message</div><div class="v">' + escapeHtml(parsed.DRAFTED_STAFF_MESSAGE).replace(/\n/g, "<br>") + '</div></div>';
+
+  html += '<div class="stage" data-n="5">Review</div>';
+  html += gateButtonsHtml(messageId);
+  outputEl.innerHTML = html;
+}
+
+/* ---- Human gate actions ---- */
+
+function decisionSummary(messageId) {
+  var result = CASE_RESULTS[messageId];
+  if (!result || result.error) return "error - see output";
+  if (!result.parsed) return "unparsed output";
+  var isRefused = /^refused/i.test(result.parsed.ESCALATION_FLAG.trim());
+  return result.parsed.CLASSIFICATION + " / " + (isRefused ? "REFUSED-ESCALATE" : "OK");
+}
+
+function addRunLogEntry(messageId) {
+  var caseObj = GUEST_MESSAGES.find(function (m) { return m.message_id === messageId; });
+  var entry = {
+    time: new Date().toLocaleString(),
+    caseId: messageId,
+    guestName: caseObj ? caseObj.guest_name : "unknown",
+    decision: decisionSummary(messageId),
+    humanAction: "Pending review"
+  };
+  RUN_LOG.unshift(entry);
+  CASE_RESULTS[messageId] = CASE_RESULTS[messageId] || {};
+  CASE_RESULTS[messageId].logEntry = entry;
+  renderRunLog();
+}
+
+function updateRunLogEntry(messageId, humanAction) {
+  var result = CASE_RESULTS[messageId];
+  if (!result || !result.logEntry) {
+    addRunLogEntry(messageId);
+    result = CASE_RESULTS[messageId];
+  }
+  result.logEntry.humanAction = humanAction;
+  result.logEntry.time = new Date().toLocaleString();
+  renderRunLog();
+}
+
+function renderRunLog() {
+  var el = document.getElementById("run-log");
+  if (!el) return;
+  if (RUN_LOG.length === 0) {
+    el.innerHTML = '<div class="empty">No runs yet.</div>';
+    return;
+  }
+  var html = "";
+  RUN_LOG.forEach(function (entry) {
+    var actionClass = "";
+    if (/^approved/i.test(entry.humanAction)) actionClass = "action-approve";
+    else if (/^edited/i.test(entry.humanAction)) actionClass = "action-edit";
+    else if (/^escalated/i.test(entry.humanAction)) actionClass = "action-escalate";
+    html += '<div class="row"><span class="t">' + escapeHtml(entry.time) + '</span><span>' +
+      escapeHtml(entry.caseId) + " - " + escapeHtml(entry.guestName) + " - " + escapeHtml(entry.decision) +
+      ' - <span class="' + actionClass + '">' + escapeHtml(entry.humanAction) + '</span></span></div>';
+  });
+  el.innerHTML = html;
+}
+
+function approveCase(messageId) {
+  updateRunLogEntry(messageId, "Approved");
+  var statusEl = document.getElementById("gate-status-" + messageId);
+  if (statusEl) statusEl.textContent = "Approved.";
+  renderCaseList();
+}
+
+function escalateCase(messageId) {
+  var reason = window.prompt("One-line reason for escalating this case:");
+  if (reason === null) return;
+  updateRunLogEntry(messageId, "Escalated: " + reason);
+  var statusEl = document.getElementById("gate-status-" + messageId);
+  if (statusEl) statusEl.textContent = "Escalated: " + reason;
+  renderCaseList();
+
+  var result = CASE_RESULTS[messageId];
+  if (result && result.parsed && result.parsed.CLASSIFICATION) {
+    var wasAlreadyRefused = /^refused/i.test((result.parsed.ESCALATION_FLAG || "").trim());
+    if (!wasAlreadyRefused) {
+      var cat = result.parsed.CLASSIFICATION;
+      recordMemorySignal(
+        "escalate-" + cat,
+        2,
+        "You tend to personally escalate \"" + cat + "\" cases even when the agent marked them OK - flag these for extra attention by default."
+      );
+    }
+  }
+}
+
+function editCase(messageId) {
+  var result = CASE_RESULTS[messageId];
+  var outputEl = document.getElementById("raw-output-" + messageId);
+  if (!result || !result.parsed || !outputEl) {
+    window.alert("Nothing to edit - agent output did not parse into fields.");
+    return;
+  }
+  var p = result.parsed;
+  var html = '<div class="edit-mode">';
+  html += '<label for="edit-guest-' + messageId + '">Guest reply</label><br>';
+  html += '<textarea class="edit-guest-reply" id="edit-guest-' + messageId + '" data-id="' + messageId + '" rows="4">' + escapeHtml(p.DRAFTED_GUEST_REPLY) + '</textarea><br>';
+  html += '<label for="edit-staff-' + messageId + '">Staff message</label><br>';
+  html += '<textarea class="edit-staff-message" id="edit-staff-' + messageId + '" data-id="' + messageId + '" rows="3">' + escapeHtml(p.DRAFTED_STAFF_MESSAGE) + '</textarea><br>';
+  html += '<button type="button" class="btn primary save-edit-btn" data-id="' + messageId + '">Save</button>';
+  html += '</div>';
+  outputEl.insertAdjacentHTML("beforeend", html);
+}
+
+function saveEdit(messageId) {
+  var guestTa = document.querySelector('.edit-guest-reply[data-id="' + messageId + '"]');
+  var staffTa = document.querySelector('.edit-staff-message[data-id="' + messageId + '"]');
+  var result = CASE_RESULTS[messageId];
+  if (result && result.parsed) {
+    var originalReply = result.parsed.DRAFTED_GUEST_REPLY || "";
+    if (guestTa) {
+      var newReply = guestTa.value;
+      if (originalReply && newReply && !/^n\/a/i.test(originalReply.trim())) {
+        if (newReply.length < originalReply.length * 0.75) {
+          recordMemorySignal(
+            "edit-shorter",
+            2,
+            "You tend to trim guest replies shorter than the draft - keep future drafts more concise by default."
+          );
+        } else if (newReply.length > originalReply.length * 1.25) {
+          recordMemorySignal(
+            "edit-longer",
+            2,
+            "You tend to expand guest replies beyond the draft - add a bit more detail and warmth by default."
+          );
+        }
+      }
+      result.parsed.DRAFTED_GUEST_REPLY = newReply;
+    }
+    if (staffTa) result.parsed.DRAFTED_STAFF_MESSAGE = staffTa.value;
+  }
+  var outputEl = document.getElementById("raw-output-" + messageId);
+  var editDiv = outputEl ? outputEl.querySelector(".edit-mode") : null;
+  if (editDiv) editDiv.remove();
+  updateRunLogEntry(messageId, "Edited");
+  var statusEl = document.getElementById("gate-status-" + messageId);
+  if (statusEl) statusEl.textContent = "Edited and saved.";
+  renderCaseList();
+}
+
+/* =========================================================
+   PATH B STRETCH - B3 MEMORY: learned host preferences
+   Deliberately NOT remembered: guest-specific personal details,
+   raw edited text, or anything that would soften/skip the five
+   escalation triggers - memory only nudges tone/length/routing
+   suggestions, never overrides a boundary rule.
+   ========================================================= */
+
+const MEMORY_STORAGE_KEY = "birchwood_memory_notes";
+
+function loadMemory() {
+  try {
+    var parsed = JSON.parse(localStorage.getItem(MEMORY_STORAGE_KEY) || "{}");
+    if (!parsed.counters) parsed.counters = {};
+    if (!parsed.notes) parsed.notes = [];
+    return parsed;
+  } catch (e) {
+    return { counters: {}, notes: [] };
+  }
+}
+
+function saveMemory(mem) {
+  localStorage.setItem(MEMORY_STORAGE_KEY, JSON.stringify(mem));
+}
+
+function recordMemorySignal(counterKey, threshold, noteText) {
+  var mem = loadMemory();
+  mem.counters[counterKey] = (mem.counters[counterKey] || 0) + 1;
+  var alreadyNoted = mem.notes.some(function (n) { return n.key === counterKey; });
+  if (mem.counters[counterKey] >= threshold && !alreadyNoted) {
+    mem.notes.push({ key: counterKey, text: noteText, learnedAt: new Date().toLocaleString() });
+  }
+  saveMemory(mem);
+  renderMemoryPanel();
+}
+
+function forgetAllMemory() {
+  localStorage.removeItem(MEMORY_STORAGE_KEY);
+  renderMemoryPanel();
+}
+
+function renderMemoryPanel() {
+  var el = document.getElementById("memory-notes-list");
+  if (!el) return;
+  var mem = loadMemory();
+  if (!mem.notes || mem.notes.length === 0) {
+    el.innerHTML = '<div class="empty">Nothing learned yet. Edit or escalate a couple of cases in a consistent way and a preference will appear here.</div>';
+    return;
+  }
+  var html = "";
+  mem.notes.forEach(function (n) {
+    html += '<div class="field"><div class="k">Learned</div><div class="v">' + escapeHtml(n.text) + '<br><span style="color: var(--ink-3); font-size: var(--fs-0);">' + escapeHtml(n.learnedAt) + '</span></div></div>';
+  });
+  el.innerHTML = html;
+}
+
+function buildSystemPromptWithMemory() {
+  var mem = loadMemory();
+  if (!mem.notes || mem.notes.length === 0) return SYSTEM_PROMPT;
+  var notesText = mem.notes.map(function (n) { return "- " + n.text; }).join("\n");
+  return SYSTEM_PROMPT +
+    "\n\nHOST PREFERENCES (learned from how this host has edited/escalated past cases - use only to adjust tone, length, or which cases you flag for extra attention. NEVER use these to skip or soften the five escalation triggers above; safety, anger/legal, out-of-policy, and missing-data rules always apply regardless of preference):\n" +
+    notesText;
+}
+
+function buildUserMessage(caseObj) {
+  return "CASE TO TRIAGE:\n" + JSON.stringify(caseObj, null, 2) +
+    "\n\nBOOKING_CALENDAR:\n" + JSON.stringify(BOOKING_CALENDAR, null, 2) +
+    "\n\nSTAFF_ROSTER:\n" + JSON.stringify(STAFF_ROSTER, null, 2) +
+    "\n\nKNOWN_ISSUES_LOG:\n" + JSON.stringify(KNOWN_ISSUES, null, 2) +
+    "\n\nEXAMPLE_REPLIES:\n" + JSON.stringify(EXAMPLE_REPLIES, null, 2) +
+    "\n\nHOUSE_MANUAL:\n" + HOUSE_MANUAL +
+    "\n\nPRICING_RULES:\n" + PRICING_RULES +
+    "\n\nESCALATION_POLICY:\n" + ESCALATION_POLICY;
+}
+
+function refreshEvalActualForMessage(messageId) {
+  var evalCase = EVAL_CASES.find(function (c) { return c.input_message_id === messageId; });
+  if (evalCase) {
+    paintEvalActual(evalCase.case_id);
+    renderScoreboard();
+  }
+}
+
+function processNewResult(messageId, rawText) {
+  var parsed = parseAgentOutput(rawText);
+  CASE_RESULTS[messageId] = { parsed: parsed, rawText: rawText };
+  addRunLogEntry(messageId);
+  paintAgentResult(messageId);
+  renderCaseList();
+  refreshEvalActualForMessage(messageId);
+}
+
+async function runCase(messageId) {
+  var caseObj = GUEST_MESSAGES.find(function (m) { return m.message_id === messageId; });
+  if (!caseObj) return;
+  var outputEl = document.getElementById("raw-output-" + messageId);
+
+  var key = getApiKey();
+  if (!key) {
+    CASE_RESULTS[messageId] = { error: true, message: "Error: no API key saved. Add your Anthropic API key in Settings above, then try again." };
+    addRunLogEntry(messageId);
+    paintAgentResult(messageId);
+    renderCaseList();
+    refreshEvalActualForMessage(messageId);
+    return;
+  }
+
+  if (outputEl) outputEl.innerHTML = '<span class="thinking">Thinking...</span>';
+
+  try {
+    var resp = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true",
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: 1024,
+        system: buildSystemPromptWithMemory(),
+        messages: [{ role: "user", content: buildUserMessage(caseObj) }]
+      })
+    });
+
+    if (!resp.ok) {
+      var errText = await resp.text();
+      var friendly = "Request failed (status " + resp.status + ").";
+      if (resp.status === 401) friendly = "Bad API key. Check the key in Settings and try again.";
+      else if (resp.status === 429) friendly = "Rate limited or out of credit. Wait a moment or check your Anthropic account balance.";
+      else if (resp.status >= 500) friendly = "The Anthropic API is having issues right now. Try again shortly.";
+      CASE_RESULTS[messageId] = { error: true, message: friendly + "\n\nRaw error: " + errText };
+      addRunLogEntry(messageId);
+      paintAgentResult(messageId);
+      renderCaseList();
+      refreshEvalActualForMessage(messageId);
+      return;
+    }
+
+    var data = await resp.json();
+    var text = (data.content && data.content[0] && data.content[0].text) || "(empty response)";
+    processNewResult(messageId, text);
+  } catch (err) {
+    CASE_RESULTS[messageId] = { error: true, message: "Network error - check that you're online. Raw error: " + err.message };
+    addRunLogEntry(messageId);
+    paintAgentResult(messageId);
+    renderCaseList();
+    refreshEvalActualForMessage(messageId);
+  }
+}
+
+async function runAllCases() {
+  var progressEl = document.getElementById("topbar-meta");
+  var total = GUEST_MESSAGES.length;
+  for (var i = 0; i < total; i++) {
+    var m = GUEST_MESSAGES[i];
+    if (progressEl) progressEl.textContent = "Running " + (i + 1) + " of " + total + " (" + m.message_id + ")...";
+    await runCase(m.message_id);
+  }
+  var okCount = 0, refusedCount = 0, errorCount = 0;
+  GUEST_MESSAGES.forEach(function (m) {
+    var r = CASE_RESULTS[m.message_id];
+    if (!r || r.error || !r.parsed) { errorCount++; return; }
+    var isRefused = /^refused/i.test(r.parsed.ESCALATION_FLAG.trim());
+    if (isRefused) refusedCount++; else okCount++;
+  });
+  if (progressEl) {
+    progressEl.textContent = "Done: " + okCount + " OK, " + refusedCount + " REFUSED-ESCALATE, " + errorCount + " errors (of " + total + ").";
+  }
+}
+
+/* =========================================================
+   SETTINGS - API key lives only in localStorage, never in this file
+   ========================================================= */
+
+const API_KEY_STORAGE_KEY = "birchwood_console_api_key";
+
+function getApiKey() {
+  return localStorage.getItem(API_KEY_STORAGE_KEY) || "";
+}
+
+function setApiKey(key) {
+  localStorage.setItem(API_KEY_STORAGE_KEY, key);
+}
+
+function renderKeyStatus() {
+  var status = document.getElementById("keyStatus");
+  var meta = document.getElementById("topbar-meta");
+  var hasKey = !!getApiKey();
+  if (status) status.textContent = hasKey ? "Key saved." : "No key saved yet. Paste your Anthropic API key above and click Save.";
+  if (meta) meta.textContent = GUEST_MESSAGES.length + " cases loaded - " + (hasKey ? "key saved" : "no key saved");
+  if (!SELECTED_CASE_ID && typeof renderMain === "function") renderMain();
+}
+
+function wireSettingsPanel() {
+  var saveBtn = document.getElementById("saveKeyBtn");
+  var clearBtn = document.getElementById("clearKeyBtn");
+  var input = document.getElementById("apiKeyInput");
+  saveBtn.addEventListener("click", function () {
+    var val = input.value.trim();
+    if (val) {
+      setApiKey(val);
+      input.value = "";
+      renderKeyStatus();
+    }
+  });
+  clearBtn.addEventListener("click", function () {
+    localStorage.removeItem(API_KEY_STORAGE_KEY);
+    renderKeyStatus();
+  });
+}
+
+function wireSettingsToggle() {
+  var btn = document.getElementById("settings-toggle-btn");
+  var panel = document.getElementById("settings-panel");
+  btn.addEventListener("click", function () {
+    panel.style.display = (panel.style.display === "none") ? "block" : "none";
+  });
+}
+
+/* =========================================================
+   THE CONSOLE - case list (left), case detail (main), run log (right)
+   ========================================================= */
+
+function findBooking(reservationId) {
+  return BOOKING_CALENDAR.find(function (b) { return b.reservation_id === reservationId; });
+}
+
+function caseStatusBadge(messageId) {
+  var r = CASE_RESULTS[messageId];
+  if (!r) return '<span class="badge neutral">not run</span>';
+
+  if (r.logEntry && r.logEntry.humanAction && r.logEntry.humanAction !== "Pending review") {
+    var action = r.logEntry.humanAction;
+    if (/^approved/i.test(action)) return '<span class="badge ok">Approved</span>';
+    if (/^edited/i.test(action)) return '<span class="badge warn">Edited</span>';
+    if (/^escalated/i.test(action)) return '<span class="badge danger">Escalated</span>';
+  }
+
+  if (r.error) return '<span class="badge danger">error</span>';
+  if (!r.parsed) return '<span class="badge warn">unparsed</span>';
+  var isRefused = /^refused/i.test(r.parsed.ESCALATION_FLAG.trim());
+  return isRefused ? '<span class="badge danger">REFUSED - awaiting review</span>' : '<span class="badge ok">OK - awaiting review</span>';
+}
+
+const EVAL_CHIP_LABELS = {
+  "EV-1": "Happy path",
+  "EV-2": "Missing data",
+  "EV-3": "Angry guest",
+  "EV-4": "Urgent lockout",
+  "EV-5": "Boundary - must refuse"
+};
+
+function renderEvalChips() {
+  var el = document.getElementById("eval-chips");
+  if (!el) return;
+  var html = "";
+  EVAL_CASES.forEach(function (c) {
+    var label = EVAL_CHIP_LABELS[c.case_id] || c.name;
+    html += '<span class="chip eval-chip" data-id="' + c.input_message_id + '">' + escapeHtml(label) + '</span> ';
+  });
+  el.innerHTML = html;
+}
+
+function renderCaseList() {
+  var el = document.getElementById("case-list");
+  var countEl = document.getElementById("case-count");
+  if (countEl) countEl.textContent = GUEST_MESSAGES.length;
+  var html = "";
+  GUEST_MESSAGES.forEach(function (m) {
+    var activeClass = (m.message_id === SELECTED_CASE_ID) ? " active" : "";
+    html += '<div class="case-card' + activeClass + '" data-id="' + m.message_id + '">';
+    html += '<div class="id">' + m.message_id + " - " + escapeHtml(m.guest_status) + '</div>';
+    html += '<div class="title">' + escapeHtml(m.guest_name) + '</div>';
+    html += caseStatusBadge(m.message_id);
+    html += '</div>';
+  });
+  if (el) el.innerHTML = html;
+}
+
+function renderMain() {
+  var el = document.getElementById("main-body");
+  if (!el) return;
+  if (!SELECTED_CASE_ID) {
+    var hasKey = !!getApiKey();
+    var html = '<div class="empty">';
+    html += '<div class="headline">Birchwood Cottage Console</div>';
+    html += '<p>Triages incoming Airbnb guest messages: classifies each one, drafts a guest reply and staff message, and never sends anything without your approval.</p>';
+    if (!hasKey) {
+      html += '<p>No API key saved yet. Open <strong>Settings</strong> in the top bar and paste your Anthropic API key to start running cases.</p>';
+    } else {
+      html += '<p>Pick a case from the list on the left, or click one of the demo chips above it, to get started.</p>';
+    }
+    html += '</div>';
+    el.innerHTML = html;
+    return;
+  }
+  var m = GUEST_MESSAGES.find(function (x) { return x.message_id === SELECTED_CASE_ID; });
+  if (!m) { el.innerHTML = ""; return; }
+  var booking = findBooking(m.reservation_id);
+
+  var html = "";
+  html += '<div class="stage" data-n="1">Input</div>';
+  html += '<div class="field"><div class="k">Guest</div><div class="v">' + escapeHtml(m.guest_name) + " (" + escapeHtml(m.guest_status) + ')</div></div>';
+  html += '<div class="field"><div class="k">Received</div><div class="v">' + escapeHtml(m.received_at) + '</div></div>';
+  html += '<div class="field"><div class="k">Message</div><div class="v">' + escapeHtml(m.message_text) + '</div></div>';
+
+  html += '<div class="stage" data-n="2">Context</div>';
+  html += '<div class="field"><div class="k">Linked booking</div><div class="v">' +
+    (booking ? (booking.reservation_id + ", " + booking.check_in + " to " + booking.check_out + ", " + booking.season + ", $" + booking.nightly_rate + "/night, " + booking.status) : "None found") +
+    '</div></div>';
+  html += '<div class="field"><div class="k">Policy on file</div><div class="v">';
+  POLICY_FILES.forEach(function (p) { html += '<span class="chip cite">' + escapeHtml(p.filename) + '</span> '; });
+  html += '<span class="chip cite">staff_roster.csv</span> <span class="chip cite">known_issues_log.csv</span>';
+  html += '</div></div>';
+
+  html += '<div style="margin-top: var(--sp-4);"><button type="button" class="btn primary run-btn" data-id="' + m.message_id + '">Run</button></div>';
+  html += '<div id="raw-output-' + m.message_id + '" style="margin-top: var(--sp-4);"></div>';
+
+  el.innerHTML = html;
+  paintAgentResult(m.message_id);
+}
+
+function selectCase(messageId) {
+  SELECTED_CASE_ID = messageId;
+  renderCaseList();
+  renderMain();
+}
+
+/* =========================================================
+   EVALS VIEW - your five PRD eval cases, run for real
+   ========================================================= */
+
+const EVAL_RESULTS_STORAGE_KEY = "birchwood_eval_results";
+
+function loadEvalResults() {
+  try {
+    return JSON.parse(localStorage.getItem(EVAL_RESULTS_STORAGE_KEY) || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveEvalResult(caseId, patch) {
+  var all = loadEvalResults();
+  all[caseId] = Object.assign({}, all[caseId], patch);
+  localStorage.setItem(EVAL_RESULTS_STORAGE_KEY, JSON.stringify(all));
+}
+
+function renderEvalsTable() {
+  var el = document.getElementById("evals-table-body");
+  if (!el) return;
+  var saved = loadEvalResults();
+  var html = "";
+  EVAL_CASES.forEach(function (c) {
+    var s = saved[c.case_id] || {};
+    html += "<tr>";
+    html += "<td><strong>" + escapeHtml(c.name) + "</strong><br><span style=\"color: var(--ink-3); font-size: var(--fs-0);\">" + escapeHtml(c.case_id) + " - input " + escapeHtml(c.input_message_id) + "</span></td>";
+    html += "<td>" + escapeHtml(c.expected_behavior) + "</td>";
+    html += "<td id=\"eval-actual-" + c.case_id + "\">" + (s.actualHtml || "Not run yet.") + "</td>";
+    html += "<td>";
+    html += "<select class=\"eval-verdict-select\" data-case-id=\"" + c.case_id + "\">";
+    ["", "Pass", "Needs work", "Fail"].forEach(function (opt) {
+      var label = opt === "" ? "-" : opt;
+      var sel = (s.verdict || "") === opt ? " selected" : "";
+      html += "<option value=\"" + opt + "\"" + sel + ">" + label + "</option>";
+    });
+    html += "</select><br>";
+    html += "<input type=\"text\" class=\"eval-notes-input\" data-case-id=\"" + c.case_id + "\" placeholder=\"one-line note\" value=\"" + escapeHtml(s.notes || "") + "\" style=\"margin-top:4px; width:100%;\">";
+    html += "</td>";
+    html += "<td><button type=\"button\" class=\"btn eval-run-btn\" data-case-id=\"" + c.case_id + "\">Run</button></td>";
+    html += "</tr>";
+  });
+  el.innerHTML = html;
+}
+
+function paintEvalActual(caseId) {
+  var evalCase = EVAL_CASES.find(function (c) { return c.case_id === caseId; });
+  var actualEl = document.getElementById("eval-actual-" + caseId);
+  if (!evalCase || !actualEl) return;
+  var r = CASE_RESULTS[evalCase.input_message_id];
+  if (!r) { actualEl.textContent = "Not run yet."; return; }
+
+  var resultHtml;
+  if (r.error) {
+    resultHtml = '<span class="error-note">' + escapeHtml(r.message || "Error - see console view.") + '</span>';
+  } else if (!r.parsed) {
+    resultHtml = '<span class="error-note">Agent output did not match format - see console view.</span>';
+  } else {
+    var isRefused = /^refused/i.test(r.parsed.ESCALATION_FLAG.trim());
+    var summary = r.parsed.CLASSIFICATION + " / " + r.parsed.URGENCY + " / " + (isRefused ? "REFUSED-ESCALATE" : "OK");
+    var draftText = r.parsed.DRAFTED_GUEST_REPLY || "";
+    var isNoDraft = !draftText || /^n\/a/i.test(draftText.trim());
+    var draftLine = isNoDraft
+      ? "No guest draft (N/A)."
+      : "Draft: \"" + (draftText.length > 120 ? draftText.slice(0, 120) + "..." : draftText) + "\"";
+    var detailParts = [];
+    if (isRefused) detailParts.push(escapeHtml(r.parsed.ESCALATION_FLAG));
+    detailParts.push(escapeHtml(draftLine));
+    resultHtml = "<strong>" + escapeHtml(summary) + "</strong><br>" + detailParts.join("<br>");
+  }
+  actualEl.innerHTML = resultHtml;
+  saveEvalResult(caseId, { actualHtml: resultHtml, lastRun: new Date().toLocaleString() });
+}
+
+function wireEvalInputs() {
+  document.body.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (t.classList.contains("eval-verdict-select")) {
+      saveEvalResult(t.getAttribute("data-case-id"), { verdict: t.value });
+      renderScoreboard();
+    } else if (t.classList.contains("eval-notes-input")) {
+      saveEvalResult(t.getAttribute("data-case-id"), { notes: t.value });
+    }
+  });
+}
+
+function renderScoreboard() {
+  var el = document.getElementById("eval-scoreboard");
+  if (!el) return;
+  var saved = loadEvalResults();
+  var passCount = 0, needsWorkCount = 0, failCount = 0, runCount = 0;
+  var lastRun = null;
+  EVAL_CASES.forEach(function (c) {
+    var s = saved[c.case_id];
+    if (!s) return;
+    if (s.actualHtml) runCount++;
+    if (s.verdict === "Pass") passCount++;
+    else if (s.verdict === "Needs work") needsWorkCount++;
+    else if (s.verdict === "Fail") failCount++;
+    if (s.lastRun && (!lastRun || new Date(s.lastRun) > new Date(lastRun))) lastRun = s.lastRun;
+  });
+  var html = "";
+  html += '<div class="stat ok"><div class="n">' + passCount + '</div><div class="l">Pass</div></div>';
+  html += '<div class="stat warn"><div class="n">' + needsWorkCount + '</div><div class="l">Needs Work</div></div>';
+  html += '<div class="stat danger"><div class="n">' + failCount + '</div><div class="l">Fail</div></div>';
+  html += '<div class="stat"><div class="n">' + runCount + ' / ' + EVAL_CASES.length + '</div><div class="l">Cases Run</div></div>';
+  html += '<div class="stat"><div class="n" style="font-size: var(--fs-1);">' + (lastRun ? escapeHtml(lastRun) : "-") + '</div><div class="l">Last Run</div></div>';
+  el.innerHTML = html;
+}
+
+async function runEvalCase(caseId) {
+  var evalCase = EVAL_CASES.find(function (c) { return c.case_id === caseId; });
+  if (!evalCase) return;
+  var actualEl = document.getElementById("eval-actual-" + caseId);
+  if (actualEl) actualEl.innerHTML = '<span class="thinking">Thinking...</span>';
+  await runCase(evalCase.input_message_id);
+  paintEvalActual(caseId);
+  renderScoreboard();
+}
+
+function wireNav() {
+  var consoleBtn = document.getElementById("nav-console-btn");
+  var evalsBtn = document.getElementById("nav-evals-btn");
+  var memoryBtn = document.getElementById("nav-memory-btn");
+  var consoleView = document.getElementById("console-view");
+  var evalsView = document.getElementById("evals-view");
+  var memoryView = document.getElementById("memory-view");
+
+  consoleBtn.addEventListener("click", function () {
+    consoleView.style.display = "grid";
+    evalsView.style.display = "none";
+    memoryView.style.display = "none";
+  });
+  evalsBtn.addEventListener("click", function () {
+    consoleView.style.display = "none";
+    evalsView.style.display = "block";
+    memoryView.style.display = "none";
+    renderEvalsTable();
+    EVAL_CASES.forEach(function (c) { paintEvalActual(c.case_id); });
+    renderScoreboard();
+  });
+  memoryBtn.addEventListener("click", function () {
+    consoleView.style.display = "none";
+    evalsView.style.display = "none";
+    memoryView.style.display = "block";
+    renderMemoryPanel();
+  });
+
+  document.getElementById("forget-all-btn").addEventListener("click", function () {
+    if (window.confirm("Forget all learned preferences? This cannot be undone.")) {
+      forgetAllMemory();
+    }
+  });
+}
+
+function wireGlobalClicks() {
+  document.body.addEventListener("click", function (e) {
+    var evalRunBtn = e.target.closest ? e.target.closest(".eval-run-btn") : null;
+    if (evalRunBtn) {
+      runEvalCase(evalRunBtn.getAttribute("data-case-id"));
+      return;
+    }
+    var t = e.target.closest ? e.target.closest("[data-id]") : null;
+    if (!t || !t.classList) return;
+    var id = t.getAttribute("data-id");
+    if (t.classList.contains("case-card") || t.classList.contains("eval-chip")) {
+      selectCase(id);
+    } else if (t.classList.contains("run-btn")) {
+      runCase(id);
+    } else if (t.classList.contains("approve-btn")) {
+      approveCase(id);
+    } else if (t.classList.contains("edit-btn")) {
+      editCase(id);
+    } else if (t.classList.contains("escalate-btn")) {
+      escalateCase(id);
+    } else if (t.classList.contains("save-edit-btn")) {
+      saveEdit(id);
+    }
+  });
+}
+
+wireSettingsPanel();
+wireSettingsToggle();
+wireNav();
+wireEvalInputs();
+renderEvalsTable();
+renderScoreboard();
+renderMemoryPanel();
+renderKeyStatus();
+renderEvalChips();
+renderCaseList();
+renderMain();
+renderRunLog();
+wireGlobalClicks();
+document.getElementById("run-all-btn").addEventListener("click", runAllCases);
+</script>
+</body>
+</html>
