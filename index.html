@@ -2,7 +2,7 @@
 <html lang="en" data-skin="studio">
 <head>
 <meta charset="UTF-8">
-<title>Birchwood Cottage Console</title>
+<title>Host Assist</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════════
    AGENTIC AI CAPSTONE — LOCKED DESIGN TOKENS  v0.3
@@ -227,7 +227,7 @@ label { color: var(--ink-2); font-size: var(--fs-0); font-weight: 700; letter-sp
 <body>
 
 <div class="topbar">
-  <span class="product">Birchwood Cottage Console</span>
+  <span class="product">Host Assist</span>
   <button type="button" class="btn" id="settings-toggle-btn">Settings</button>
   <button type="button" class="btn primary" id="run-all-btn">Run All Cases</button>
   <button type="button" class="btn" id="nav-console-btn">Console</button>
@@ -1050,7 +1050,7 @@ function renderMain() {
   if (!SELECTED_CASE_ID) {
     var hasKey = !!getApiKey();
     var html = '<div class="empty">';
-    html += '<div class="headline">Birchwood Cottage Console</div>';
+    html += '<div class="headline">Host Assist</div>';
     html += '<p>Triages incoming Airbnb guest messages: classifies each one, drafts a guest reply and staff message, and never sends anything without your approval.</p>';
     if (!hasKey) {
       html += '<p>No API key saved yet. Open <strong>Settings</strong> in the top bar and paste your Anthropic API key to start running cases.</p>';
